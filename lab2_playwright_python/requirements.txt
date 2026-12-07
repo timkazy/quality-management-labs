@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+python-multipart
+playwright
+pytest
+pytest-playwright

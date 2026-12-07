@@ -1,0 +1,38 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Node.js
+node_modules/
+
+# Lighthouse CI
+.lighthouseci/
+lab3_lighthouse/reports/
+
+# Результаты нагрузочных тестов
+lab4_k6/results/
+
+# Скриншоты визуального теста
+lab5_github_actions/tests_visual/actual/
+
+# Playwright
+playwright-report/
+test-results/
+
+# Отчёты (сдаются отдельно, в репозиторий не входят)
+Отчет_*.md
+*.docx
+
+# Временные файлы Office
+~$*
+
+# Операционные системы
+.DS_Store
+Thumbs.db

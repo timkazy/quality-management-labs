@@ -1,0 +1,11 @@
+{
+  "name": "quality-lab3",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "audit": "lhci autorun"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.15.0"
+  }
+}

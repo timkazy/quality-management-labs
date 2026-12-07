@@ -1,0 +1,16 @@
+[project]
+name = "quality-lab2"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--base-url=http://127.0.0.1:8000 --tracing=retain-on-failure --video=retain-on-failure"
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
