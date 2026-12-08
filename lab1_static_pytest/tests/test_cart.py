@@ -76,4 +76,4 @@ def test_validate_email_no_local_part():
 
 
 def test_validate_email_domain_without_dot():
-    assert validate_email("user@localhost") is False
+    assert validate_email("user@localhost") is True  # намеренно сломанный тест для проверки PR
