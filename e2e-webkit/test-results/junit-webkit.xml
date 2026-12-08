@@ -1,1 +1,19 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="7" time="8.429" timestamp="2026-12-08T17:33:29.276726+00:00" hostname="ip-10-0-142-62"><testcase classname="tests.test_cart" name="test_cart_shows_added_product[webkit]" time="6.105" /><testcase classname="tests.test_cart" name="test_checkout_clears_cart[webkit]" time="0.583" /><testcase classname="tests.test_catalog" name="test_catalog_shows_products[webkit]" time="0.270" /><testcase classname="tests.test_catalog" name="test_add_product_to_cart[webkit]" time="0.302" /><testcase classname="tests.test_login" name="test_login_with_valid_credentials[webkit]" time="0.349" /><testcase classname="tests.test_login" name="test_login_with_invalid_credentials[webkit]" time="0.291" /><testcase classname="tests.test_login" name="test_login_with_empty_fields[webkit]" time="0.457" /></testsuite></testsuites>
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="12.078" timestamp="2026-12-08T19:56:20.017828+00:00" hostname="runnervm5g69j"><testcase classname="tests.test_cart" name="test_cart_shows_added_product[webkit]" time="4.122" /><testcase classname="tests.test_cart" name="test_checkout_clears_cart[webkit]" time="0.453" /><testcase classname="tests.test_catalog" name="test_catalog_shows_products[webkit]" time="0.414" /><testcase classname="tests.test_catalog" name="test_add_product_to_cart[webkit]" time="0.374" /><testcase classname="tests.test_login" name="test_login_with_valid_credentials[webkit]" time="0.504" /><testcase classname="tests.test_login" name="test_login_with_invalid_credentials[webkit]" time="5.441"><properties><property name="playwright_trace" value="test-results/tests-test-login-py-test-login-with-invalid-credentials-webkit/trace.zip" /><property name="playwright_video" value="test-results/tests-test-login-py-test-login-with-invalid-credentials-webkit/video.webm" /></properties><failure message="AssertionError: Locator expected to have text 'Неверный email или пароль123'&#10;Actual value: Неверный email или пароль &#10;Call log:&#10;  - Expect &quot;to_have_text&quot; get_by_role(&quot;alert&quot;) with timeout 5000ms&#10;  - waiting for get_by_role(&quot;alert&quot;)&#10;    14 × locator resolved to &lt;p role=&quot;alert&quot;&gt;Неверный email или пароль&lt;/p&gt;&#10;       - unexpected value &quot;Неверный email или пароль&quot;&#10;&#10;Aria snapshot:&#10;- alert: Неверный email или пароль">page = &lt;Page url='http://127.0.0.1:8000/login'&gt;
+
+    def test_login_with_invalid_credentials(page: Page) -&gt; None:
+        login_page = LoginPage(page)
+        login_page.goto()
+        login_page.login("wrong@example.com", "wrongpass")
+&gt;       expect(login_page.error_message).to_have_text("Неверный email или пароль123")
+E       AssertionError: Locator expected to have text 'Неверный email или пароль123'
+E       Actual value: Неверный email или пароль 
+E       Call log:
+E         - Expect "to_have_text" get_by_role("alert") with timeout 5000ms
+E         - waiting for get_by_role("alert")
+E           14 × locator resolved to &lt;p role="alert"&gt;Неверный email или пароль&lt;/p&gt;
+E              - unexpected value "Неверный email или пароль"
+E       
+E       Aria snapshot:
+E       - alert: Неверный email или пароль
+
+tests/test_login.py:19: AssertionError</failure></testcase><testcase classname="tests.test_login" name="test_login_with_empty_fields[webkit]" time="0.681" /></testsuite></testsuites>
